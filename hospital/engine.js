@@ -1,7 +1,7 @@
 /* CALIBER360 browser-native reference port. No network calls except static asset loading. */
 (function(root){
 const D={scale:['beds'],payer:['medicare','medical'],service:['outpatient','acute','los'],institution:['TYPE_CNTRL','TEACH_RURL'],emergency:['ed']}, W={scale:25,payer:25,service:25,institution:15,emergency:10};
-const valid=Number.isFinite, present=x=>x!==null&&x!==undefined, norm=x=>String(x??'').trim().toUpperCase(), fields=['FAC_NO','FAC_NAME','CITY','COUNTY','TYPE_CARE','TYPE_HOSP','TYPE_CNTRL','DATA_IND','BEG_DATE','END_DATE','BED_AVL','FIN_001'];
+const valid=Number.isFinite, present=x=>x!==null&&x!==undefined, norm=x=>String(x??'').trim().toUpperCase(), fields=['FAC_NO','FAC_NAME','CITY','COUNTY','TYPE_CARE','TYPE_HOSP','TYPE_CNTRL','DATA_IND','BEG_DATE','END_DATE','BED_AVL','FIN_001','FIN_003','FIN_004','WRK_001','WRK_002','WRK_003','EXP_ADM','EXP_SAL','EXP_BEN','DIS_ACUTE'];
 const pick=(r,keys)=>Object.fromEntries(keys.map(k=>[k,r[k]??null]));
 function quantile(a,p){if(!a.length)return null;let i=(a.length-1)*p,l=Math.floor(i),h=Math.ceil(i);return a[l]+(a[h]-a[l])*(i-l)}
 class Engine{
